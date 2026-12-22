@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Acadexa helps school students find study resources, discover opportunities beyond class, and build a roadmap shaped around their ambitions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101c3a'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='700' fill='%23f2a93b' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<title>Acadexa</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f3f5fa;--ink:#101c3a;--mute:#5a6480;--line:#dfe3ee;--navy:#101c3a;--acc:#f2a93b;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c142b;--soft:#141e3b;--ink:#eef1fa;--mute:#a4adc8;--line:#29355a;--navy:#1a2750;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c142b;--soft:#141e3b;--ink:#eef1fa;--mute:#a4adc8;--line:#29355a;--navy:#1a2750;color-scheme:dark}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.3rem,6vw,4.2rem)}h2{font-size:1.7rem;margin-top:2.2em}h3{font-size:1.1rem}
+a{color:inherit}header{position:sticky;top:env(safe-area-inset-top,0);background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav{display:flex;gap:18px;align-items:center;overflow-x:auto;padding:12px 5vw;white-space:nowrap}nav a{text-decoration:none;font-weight:500;font-size:.93rem}nav b{font:700 1.35rem 'Bricolage Grotesque',sans-serif;margin-right:auto}
+main{max-width:1120px;margin:auto;padding:32px 5vw 70px;min-height:80vh}
+.hero{background:var(--navy);color:#fff;border-radius:20px;padding:clamp(28px,6vw,72px)}.hero p{max-width:56ch;color:#cdd5ee}
+.route{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:34px;border-top:2px solid var(--acc);padding-top:12px}.route span::before{content:'●';color:var(--acc);margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}.card p{margin:0;color:var(--mute);font-size:.93rem}.card h3{margin:0}
+button,.btn{font:600 .9rem Figtree,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.p{background:var(--acc);border-color:var(--acc);color:#101c3a}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+input,select,textarea{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}
+form.stack{display:grid;gap:12px;max-width:520px}label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+.note{background:var(--soft);border-left:4px solid var(--acc);padding:12px 16px;border-radius:6px;margin:16px 0}
+.cover{height:110px;border-radius:8px;background:var(--navy);color:#fff;padding:12px;font:700 1.05rem 'Bricolage Grotesque',sans-serif;display:flex;align-items:end;border-bottom:5px solid var(--acc)}
+small{color:var(--mute)}:focus-visible{outline:3px solid var(--acc)}
+:root:root:root{--bg:#060b1d;--soft:rgba(255,255,255,.05);--ink:#f2f4ff;--mute:#a3accb;--line:rgba(255,255,255,.12);--navy:#0d1633;--acc:#ffb84d;color-scheme:dark}
+body{background:radial-gradient(60% 50% at 12% 0,rgba(122,92,255,.3),transparent),radial-gradient(50% 40% at 92% 8%,rgba(255,122,89,.2),transparent),radial-gradient(60% 50% at 50% 100%,rgba(40,120,255,.22),transparent),var(--bg);background-attachment:fixed}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}header,main{position:relative;z-index:1}
+header{background:rgba(6,11,29,.6);backdrop-filter:blur(16px)}nav a{color:var(--mute);transition:color .15s}nav a:hover{color:#fff}nav b a{background:linear-gradient(135deg,#ffc15a,#ff7a59,#b06cff);-webkit-background-clip:text;background-clip:text;color:transparent}nav a.btn.p{color:#1b1204}
+h1{letter-spacing:-.035em;background:linear-gradient(180deg,#fff,#aeb8ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:28px;padding:clamp(36px,8vw,100px) clamp(22px,6vw,72px);backdrop-filter:blur(6px)}
+.hero::before{content:'';position:absolute;width:540px;height:540px;right:-150px;top:-190px;background:radial-gradient(circle,rgba(255,184,77,.5),rgba(176,108,255,.28) 50%,transparent 70%);filter:blur(30px);pointer-events:none}
+.hero>*{position:relative}.hero h1{font-size:clamp(2.7rem,8.5vw,5.8rem);max-width:11ch}.hero p{font-size:1.15rem}.hero input{min-width:min(340px,70vw);padding:13px 20px;border-radius:999px}
+.card{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-radius:20px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card::after{content:'';position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(255,184,77,.17),transparent 60%);opacity:0;transition:opacity .2s;pointer-events:none}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,184,77,.55)}.card:hover::after{opacity:1}
+.ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;color:#fff;background:linear-gradient(135deg,rgba(255,184,77,.28),rgba(176,108,255,.3));border:1px solid var(--line);margin-bottom:6px}.ico.big{width:76px;height:76px;font-size:2.3rem;border-radius:22px;margin-bottom:14px}.ico svg{width:60%;height:60%}
+.p{background:linear-gradient(135deg,#ffc15a,#ff8a5c);border:0;color:#1b1204;box-shadow:0 6px 24px rgba(255,138,92,.35)}
+button,.btn{background:rgba(255,255,255,.06);border-radius:999px;padding:9px 18px;transition:transform .15s,background .15s}button:hover,.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}.p:hover{background:linear-gradient(135deg,#ffd07f,#ff9a70)}
+input,select,textarea{background:rgba(255,255,255,.06);border-radius:12px}
+.mq{overflow:hidden;margin:34px -5vw 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}.mq div{display:flex;gap:12px;width:max-content;animation:mq 45s linear infinite}.mq span{padding:9px 18px;border:1px solid var(--line);border-radius:999px;color:var(--mute);background:rgba(255,255,255,.04)}@keyframes mq{to{transform:translateX(-50%)}}
+.cover{background:linear-gradient(135deg,#2a2f8f,#7a3fd1 60%,#ff7a59);position:relative;border-bottom:0}.cover i{position:absolute;top:10px;right:14px;font-style:normal;font-size:2rem}.cover i svg{width:34px;height:34px}
+progress{accent-color:var(--acc)}
+.tl{position:relative;margin:20px 0;padding-left:38px}.tl::before{content:'';position:absolute;left:11px;top:0;bottom:0;width:3px;border-radius:3px;background:linear-gradient(#ffb84d,#b06cff,#4aa3ff);transform-origin:top;animation:grow 5s ease-out both}
+.nd{position:relative;margin-bottom:22px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.05);opacity:0;transform:translateX(-18px);animation:in .7s ease-out forwards}.nd>i{position:absolute;left:-35px;top:20px;width:17px;height:17px;border-radius:50%;background:var(--acc);animation:pulse 2s infinite}
+@keyframes grow{from{transform:scaleY(0)}}@keyframes in{to{opacity:1;transform:none}}@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,184,77,.6)}70%{box-shadow:0 0 0 12px transparent}}
+.desk{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;margin-top:14px}@media(max-width:800px){.desk{grid-template-columns:1fr}}
+.tray,.sheet{border:1px solid var(--line);border-radius:20px;padding:18px;background:rgba(255,255,255,.04)}.tray{border-top:4px solid var(--dc)}.drop{display:block;border:2px dashed var(--dc);border-radius:14px;padding:16px;text-align:center;cursor:pointer}.drop input{margin-top:8px;max-width:100%}
+.msg{padding:12px 0;border-bottom:1px solid var(--line)}.msg.u{color:var(--mute)}.msg li{margin-left:20px;display:list-item}.nt img{width:100%;border-radius:8px}.lk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lk div{background:rgba(255,255,255,.07);border-radius:8px;padding:20px 4px;text-align:center;font-size:.8rem}
+@media(prefers-reduced-motion:reduce){.nd,.tl::before{animation:none;opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.mq div{animation:none}}
+</style></head><body><canvas id="bg" aria-hidden="true"></canvas>
+<header><nav><b><a href="#home">Acadexa</a></b><a href="#academics">Academics</a><a href="#extracurriculars">Extracurriculars</a><a href="#resources">Resources</a><a href="#roadmap">Student Roadmaps</a><a href="#guidance">Guidance</a></nav></header>
+<main id="m"></main>
+<script>
+const $=s=>document.querySelector(s),m=$('#m');
+let S={saved:[],cart:[],recent:[],goals:[],road:null};
+try{Object.assign(S,JSON.parse(localStorage.acx||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.acx=JSON.stringify(S)}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+/* title, subject, grade, curriculum, type, level */
+const R=[];
+const all=()=>R.concat([]);
+/* name, description, eligibility, grades, skills, start, preparation, competition, tip */
+const E=[
+['Model United Nations','Represent a country and negotiate resolutions.','School or independent delegates; rules vary by conference.','8–12','Research, diplomacy, public speaking','Join a school club or a beginner committee.','Country profile, position paper, rules of procedure.','School, national and international conferences.','Bring two workable clauses to your first session.'],
+["World Scholar's Cup",'Team event spanning debate, writing and quizzes.','Teams from schools; check the current age divisions.','6–12','Teamwork, writing, general knowledge','Form a team and read this season’s theme.','Official syllabus and practice quizzes.','Regional rounds lead to later global stages.','Split subjects, then teach each other.'],
+['Debate','Argue a motion within a structured format.','Open to most students.','7–12','Reasoning, listening, speaking','Practise one-minute speeches.','Motion bank and flow sheets.','Formats include World Schools and British Parliamentary.','Answer the strongest opposing point.'],
+['Science Olympiads','Advanced problem solving in the sciences.','Set by each national organiser.','8–12','Analysis, lab reasoning','Find your national organiser.','Past problems where published, core textbooks.','Multi-stage selection.','Keep a log of every mistake.'],
+['Mathematics Olympiads','Proof-based problems beyond the syllabus.','Age or grade limits apply.','6–12','Logic, proof, persistence','Try one entry-level problem a week.','Number theory, geometry, combinatorics.','School rounds through to international.','Write partial progress clearly.'],
+['Entrepreneurship competitions','Pitch a solution to a real problem.','Usually teams; age limits vary.','9–12','Research, finance, pitching','Interview ten potential users.','Lean canvas and pitch template.','Local and global pitch contests.','Show evidence, not just the idea.'],
+['Robotics','Design, build and program robots.','Teams registered with a league.','5–12','Coding, engineering','Start with a kit or school lab.','Season rulebook and build journal.','Leagues publish a new challenge each season.','Test early and often.'],
+['Science fairs','Investigate a question and present findings.','Some projects need ethics approval.','6–12','Method, data, presentation','Pick a testable question.','Lab notebook and poster guide.','School, regional and national fairs.','Explain your limitations.'],
+['Student leadership','Lead councils, clubs or peer programmes.','Depends on your school.','7–12','Organisation, communication','Volunteer to run one small event.','Meeting and event planners.','Usually elections or applications, not contests.','Record what changed because of you.'],
+['Community initiatives','Address a local need with others.','Guardian permission may be needed.','6–12','Empathy, planning','Ask a local group what it needs.','Project plan and safety checklist.','Some awards recognise service.','Pick something you can sustain.']];
+/* name, category, grades, price, description */
+const P=[];
+const G=[['How to prepare for examinations','Exams','Map the syllabus, schedule topics backwards from the date, then sit timed papers.'],['How to improve writing','Writing','Plan the argument first, give each paragraph one point, and revise aloud.'],['Effective revision methods','Revision','Use retrieval practice and spaced repetition instead of rereading.'],['Time management','Wellbeing','Fix sleep and classes first, then block study sessions with breaks.'],['Balancing academics and activities','Wellbeing','Choose a few commitments you can sustain and review them each term.'],['Preparing for competitions','Competitions','Read the rules, practise the format and review each attempt.'],['Leadership and communication','Leadership','Take small responsibilities, ask for feedback and listen before deciding.']];
+const GV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="10" height="5" rx="1.2" transform="rotate(35 8 8.5)"/><path d="M11 11.5l8 8M3 21h9"/></svg>';
+const SI={Mathematics:'∑',Biology:'🧬',Physics:'⚛️',English:'✒️',Economics:'📈','All subjects':'📚',General:'📚'};
+const AI=[GV,'🦙',GV,'🔬','➗','🚀','🤖','🧪','🧭','🤝'];
+const PI={'Revision packs':'∑','Exam bundles':'📦','Mock examinations':'📝','Study guides':'📖','MUN handbooks':GV,'Debate resources':GV,'Olympiad materials':'➗','Entrepreneurship templates':'🚀','Writing guides':'✒️'};
+const CH=['∑ Mathematics','⚛️ Physics','🧬 Biology','🦙 World Scholar’s Cup','Model UN','Debate','🔬 Olympiads','🤖 Robotics','🚀 Startups','🧪 Science fairs','✒️ Writing','🧭 Leadership'].map(x=>'<span>'+x.replace(/^Model UN$|^Debate$/,GV+' $&')+'</span>').join('');
+const sv=id=>`<button data-a="save" data-v="${esc(id)}">${S.saved.includes(id)?'Saved ✓':'Save'}</button>`;
+const rc=r=>`<div class="card"><div class="ico">${SI[r[1]]||'📚'}</div><h3>${esc(r[0])}</h3><p>${r[1]}, grade ${r[2]}, ${r[3]}<br>${r[4]}, ${r[5]}</p><div class="row">${sv(r[0])}<button data-a="open" data-v="${esc(r[0])}">View</button></div></div>`;
+const ec=(e,i)=>`<div class="card"><div class="ico">${AI[i]}</div><h3>${e[0]}</h3><p>${e[1]} Grades ${e[3]}.</p><div class="row"><a class="btn" href="#activity-${i}">Details</a>${sv(e[0])}</div></div>`;
+const pc=(p,i)=>`<div class="card"><div class="cover"><i>${PI[p[1]]||'✦'}</i>${p[0]}</div><h3>₹${p[3]}</h3><p>${p[1]}, grades ${p[2]}. By Acadexa team.</p><div class="row"><a class="btn" href="#product-${i}">Preview</a><button class="p" data-a="cart" data-v="${i}">${S.cart.includes(i)?'In cart ✓':'Add to cart'}</button></div></div>`;
+const grid=a=>`<div class="grid">${a.join('')||'<p>Nothing here yet.</p>'}</div>`;
+const sel=(id,l,i)=>`<select id="${id}" aria-label="${l}"><option value="">${l}: all</option>${[...new Set(all().map(r=>r[i]))].map(v=>`<option>${v}</option>`).join('')}</select>`;
+const note=t=>`<div class="note">${t}</div>`;
+const field=(n,l,req=1,t='text')=>`<label>${l}<input name="${n}" type="${t}" ${req?'required':''}></label>`;
+const KW=[/law|politic|diplom|history|global|ngo/,/writ|humanit|history|quiz|general/,/law|debate|speak|politic|english/,/sci|bio|phys|chem|med|doctor|astro/,/math|engineer|data|finance|stat/,/business|econ|entrepr|startup|finance|market/,/robot|engineer|comput|code|tech|ai/,/sci|bio|research|med|environment/,/lead|manage|business|politic|council/,/community|social|health|environment|volunteer/];
+function roadmap(){const d=S.road;if(!d)return '';const t=(d.interests+' '+d.subjects+' '+d.career+' '+d.goals).toLowerCase(),g=+d.grade,cur=(d.current||'').toLowerCase();
+const sc=E.map((e,i)=>{const [a,b]=e[3].split('–').map(Number);return {i,s:(KW[i].test(t)?3:0)+(g>=a&&g<=b?1:0)+(cur.includes(e[0].toLowerCase().split(' ')[0])?-9:0)}}).sort((x,y)=>y.s-x.s).slice(0,3);
+const sub=(d.subjects||'your core subjects').split(/,|and/)[0].trim();
+const M=[['Now','Strengthen '+sub,'Do one timed practice set a week and log every mistake. Strong basics make everything else easier.','Revision notes and practice questions','#academics'],...sc.map((x,k)=>[['In 3 months','In 6 months','In 12 months'][k],'Try '+E[x.i][0],'Chosen because '+(KW[x.i].test(t)?'it matches your interests':'it suits your grade')+'. Builds: '+E[x.i][4]+'. First step: '+E[x.i][5],E[x.i][6],'#activity-'+x.i]),['Long term','Aim for '+(d.career||'your ambitions'),'Use your projects and results to explore options'+(d.uni?', including '+d.uni:'')+'. Roadmaps guide choices and cannot guarantee admission or results.','Review this roadmap every term','#roadmap']];
+return `<h2>Your roadmap</h2><div class="row"><button data-a="replay">Replay animation</button></div><div class="tl">${M.map((x,i)=>`<div class="nd" style="animation-delay:${.4+i*.7}s"><i></i><small>${x[0]}</small><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p><p><b>Resources:</b> <a href="${x[4]}">${esc(x[3])}</a></p><button data-a="addgoal" data-v="${esc(x[1])}">${S.goals.some(g=>g[0]==x[1])?'Added ✓':'Add to my goals'}</button></div>`).join('')}</div>`}
+function roadmapOld(){const d=S.road;if(!d)return '';const t=(d.interests+' '+d.subjects+' '+d.career).toLowerCase();
+const rules=[[/sci|bio|phys|chem|med|doctor/,[3,7],'your science interest'],[/math|engineer|data/,[4,6],'your maths or engineering interest'],[/comput|code|tech|robot/,[6,4],'your technology interest'],[/business|econ|finance|entrepr/,[5,2],'your business interest'],[/law|politic|history|english|diplom|writ/,[0,2],'your interest in ideas and argument']];
+let picks=[];rules.forEach(([x,ids,w])=>{if(x.test(t))ids.forEach(i=>picks.some(p=>p[0]==i)||picks.push([i,w]))});
+if(!picks.length)picks=[[8,'it builds skills useful in any field'],[9,'it lets you explore what you care about']];
+return `<h2>Your roadmap, grade ${esc(d.grade)}</h2>${grid(picks.slice(0,3).map(([i,w])=>`<div class="card"><h3>${E[i][0]}</h3><p><b>Why:</b> ${w.startsWith('it')?w:'it matches '+w}.<br>Skills: ${E[i][4]}<br>Start: ${E[i][5]}<br>Prepare: ${E[i][6]}</p><a class="btn" href="#activity-${i}">Explore</a></div>`))}
+<h3>Next 3 months</h3><p>Improve ${esc(d.subjects)} with a weekly timed practice set, since it anchors your interests. Try one activity above.</p><h3>Next 12 months</h3><p>Build a small project connected to ${esc(d.career)}, enter one relevant competition, and work towards your goal: ${esc(d.goals)}.</p><p><small>Current activities: ${esc(d.current||'none listed')}. University ambition: ${esc(d.uni||'not set')}. These are suggestions and do not guarantee admission or results.</small></p>`}
+const V={
+home:()=>`<section class="hero"><h1>Your Next Big Thing Starts Here.</h1><p>Study resources, opportunities beyond class and a roadmap shaped around your ambitions.</p><form class="row" data-f="search"><input name="q" placeholder="Search resources or activities" aria-label="Search" required><button class="p">Search</button></form><div class="row"><a class="btn p" href="#roadmap">Build your roadmap</a><a class="btn" href="#extracurriculars">Explore opportunities</a></div><div class="route"><span>Tell us your goals</span><span>Get your roadmap</span><span>Study and take part</span><span>Track progress</span></div></section>
+<div class="mq"><div>${CH+CH}</div></div><h2>Popular opportunities</h2>${grid(E.slice(0,3).map(ec))}<h2>How Acadexa works</h2><p>Answer a short questionnaire, get suggestions with reasons, then save resources and activities and keep track of your goals.</p>`,
+academics:()=>`<h1>Academics</h1><div class="row"><input id="q" placeholder="Search" aria-label="Search">${sel('s','Subject',1)}${sel('g','Grade',2)}${sel('c','Curriculum',3)}${sel('t','Type',4)}${sel('l','Difficulty',5)}</div><br><div id="list">${grid(all().map(rc))}</div>`,
+extracurriculars:()=>`<h1>Extracurriculars</h1><input id="eq" placeholder="Search activities or skills" aria-label="Search activities"><br><br><div id="elist">${grid(E.map(ec))}</div>`,
+activity:i=>{const e=E[i]||E[0];return `<div class="ico big">${AI[+i||0]}</div><h1>${e[0]}</h1><p>${e[1]}</p>${sv(e[0])}${['Eligibility','Suitable grades','Skills developed','How to get started','Preparation resources','Competition information','Tip for performing well'].map((h,j)=>`<h3>${h}</h3><p>${e[j+2]}</p>`).join('')}<h3>Frequently asked questions</h3><details><summary>Do I need experience?</summary>Beginners can start with practice and school-level events.</details><details><summary>What does it cost?</summary>Fees differ by organiser. Check the official page before registering.</details>${note('General guidance. Verify rules and dates with the organiser.')}`},
+resources:()=>`<h1>Resource marketplace</h1><div class="row"><input id="pq" placeholder="Search products" aria-label="Search products"><select id="pf" aria-label="Category"><option value="">All categories</option>${P.map(p=>`<option>${p[1]}</option>`).join('')}</select></div><br><div id="plist">${grid(P.map(pc))}</div>`,
+product:i=>{const p=P[i];if(!p)return '<h1>Resource</h1><p>This item is not available.</p>';return `<h1>${p[0]}</h1><p>${p[1]}, grades ${p[2]}, ₹${p[3]}. Created by the Acadexa team.</p><div class="row"><button class="p" data-a="cart" data-v="${+i}">${S.cart.includes(+i)?'In cart ✓':'Add to cart'}</button></div><h3>Reviews</h3><p>No reviews yet. Only verified buyers will be able to review.</p>`},
+cart:()=>`<h1>Cart and checkout</h1>${S.cart.map(i=>`<p>${P[i][0]}, ₹${P[i][3]} <button data-a="cart" data-v="${i}">Remove</button></p>`).join('')||'<p>Your cart is empty. <a href="#resources">Browse resources</a>.</p>'}<h3>Total ₹${S.cart.reduce((a,i)=>a+P[i][3],0)}</h3>${note('Checkout is opening soon. Nothing can be purchased yet and no payment is taken.')}`,
+roadmap:()=>`<h1>Build your roadmap</h1><form class="stack" data-f="road"><label>Current grade<select name="grade">${[6,7,8,9,10,11,12].map(g=>`<option ${g==(S.road?.grade||10)?'selected':''}>${g}</option>`).join('')}</select></label>${field('interests','Academic interests')}${field('subjects','Favourite subjects')}${field('career','Career aspirations')}${field('uni','University ambitions (optional)',0)}${field('current','Current extracurriculars',0)}${field('goals','Personal goal')}<button class="p">Generate roadmap</button></form>${roadmap()}`,
+guidance:()=>`<h1>Study guidance</h1><input id="aq" placeholder="Search articles or categories" aria-label="Search articles"><br><br><div id="alist">${grid(G.map(art))}</div>`,};
+const art=a=>`<div class="card"><h3>${a[0]}</h3><p>${a[1]}</p><details><summary>Read</summary>${a[2]}</details></div>`;
+function show(){const [v,i]=(location.hash.slice(1)||'home').split('-');if(v=='activity'||v=='product'){const h=v+'-'+(+i||0);S.recent=[h,...S.recent.filter(x=>x!=h)].slice(0,4)}m.innerHTML=(V[v]||V.home)(i);keep()}
+const redraw=()=>{const y=scrollY;show();scrollTo(0,y)};
+onhashchange=()=>{show();scrollTo(0,0)};
+m.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
+const flip=(k,x)=>S[k]=S[k].includes(x)?S[k].filter(y=>y!=x):[...S[k],x];
+if(a=='addgoal'&&!S.goals.some(g=>g[0]==v))S.goals.push([v,false]);
+
+if(a=='save')flip('saved',v);if(a=='cart')flip('cart',+v);
+redraw()};
+m.onsubmit=e=>{e.preventDefault();const f=e.target.dataset.f,d=Object.fromEntries(new FormData(e.target));
+if(f=='road')S.road=d;if(f=='goal')S.goals.push([d.g,false]);
+
+if(f=='search'){const w=d.q.toLowerCase().split(/\s+/).filter(x=>x.length>2),hit=x=>w.some(k=>x.join(' ').toLowerCase().includes(k))||x.join(' ').toLowerCase().includes(d.q.toLowerCase());
+const out=grid(all().filter(hit).map(rc).concat(E.map((x,i)=>hit(x)?ec(x,i):'').filter(Boolean),G.filter(hit).map(art)));
+m.innerHTML='<h1>Results for “'+esc(d.q)+'”</h1>'+out;return}
+redraw()};
+m.oninput=e=>{const t=e.target,val=id=>$('#'+id).value.toLowerCase(),has=(x,q)=>x.join(' ').toLowerCase().includes(q);
+if(t.dataset.goal){S.goals[t.dataset.goal][1]=t.checked;redraw()}
+else if(['q','s','g','c','t','l'].includes(t.id))$('#list').innerHTML=grid(all().filter(r=>has(r,val('q'))&&['s','g','c','t','l'].every((k,j)=>!val(k)||r[j+1].toLowerCase()==val(k))).map(rc));
+else if(t.id=='eq')$('#elist').innerHTML=grid(E.map((x,i)=>has(x,val('eq'))?ec(x,i):'').filter(Boolean));
+else if(t.id=='pq'||t.id=='pf')$('#plist').innerHTML=grid(P.map((p,i)=>has(p,val('pq'))&&(!val('pf')||p[1].toLowerCase()==val('pf'))?pc(p,i):'').filter(Boolean));
+else if(t.id=='aq')$('#alist').innerHTML=grid(G.filter(a=>has(a,val('aq'))).map(art))};
+const cv=$('#bg'),cx=cv.getContext('2d'),mo={x:-999,y:-999},RM=matchMedia('(prefers-reduced-motion:reduce)').matches,GL=['+','−','×','÷','π','∑','√','∞','🦙','gavel','⚖️','🔬','gavel','🤖','🧪','🚀'],ps=[];let W,H;
+function init(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);ps.length=0;for(let i=0;i<Math.min(40,Math.round(W/36));i++)ps.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,g:GL[i%GL.length],s:22+Math.random()*30,a:Math.random()*6,va:(Math.random()-.5)*.012})}
+function gv(s){cx.lineWidth=s*.07;cx.lineCap='round';cx.beginPath();cx.roundRect(-s*.5,-s*.45,s*.7,s*.3,s*.06);cx.stroke();cx.beginPath();cx.moveTo(-s*.1,-s*.1);cx.lineTo(s*.4,s*.5);cx.moveTo(-s*.5,s*.55);cx.lineTo(0,s*.55);cx.stroke()}
+function tick(){cx.clearRect(0,0,W,H);cx.textAlign='center';cx.textBaseline='middle';cx.strokeStyle='#fff';cx.fillStyle='#fff';
+for(const p of ps){const dx=p.x-mo.x,dy=p.y-mo.y,d=Math.hypot(dx,dy)||1;if(d<160){const f=(160-d)/160;p.vx+=dx/d*f*.12;p.vy+=dy/d*f*.12;p.va+=f*.01}
+p.vx*=.985;p.vy*=.985;p.x+=p.vx+.05;p.y+=p.vy;p.a+=p.va;if(p.x>W+60)p.x=-60;if(p.x<-60)p.x=W+60;if(p.y>H+60)p.y=-60;if(p.y<-60)p.y=H+60;
+cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=.16+Math.min(.3,160/d*.1);if(p.g=='gavel')gv(p.s);else{cx.font=p.s+'px system-ui,sans-serif';cx.fillText(p.g,0,0)}cx.restore()}
+if(!RM)requestAnimationFrame(tick)}
+addEventListener('pointermove',e=>{mo.x=e.clientX;mo.y=e.clientY;const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+addEventListener('resize',init);init();tick();show();
+</script></body></html>
