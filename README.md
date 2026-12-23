@@ -21,3 +21,4 @@ content arrays and page templates in the `<script>` block at the bottom.
 
 Pages are hash routes: `#home`, `#academics`, `#extracurriculars`,
 `#resources`, `#roadmap`, `#guidance`.
+Acadexa deployment test.
